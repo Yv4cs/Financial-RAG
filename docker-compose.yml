@@ -1,0 +1,18 @@
+# Postgres with pgvector: vectors, full-text search, users and tenants in one database.
+#   docker compose up -d db
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: finrag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finrag-local-only}   # local development only
+      POSTGRES_DB: finrag
+    ports: ["127.0.0.1:5433:5432"]   # 5433: avoids clashing with a Postgres already on this machine
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finrag"]
+      interval: 10s
+    restart: unless-stopped
+
+volumes:
+  pgdata:
