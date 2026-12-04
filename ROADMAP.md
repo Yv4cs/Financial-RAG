@@ -140,7 +140,7 @@ Every paid run prints its estimate before starting and saves raw outputs so re-s
 - [ ] Free deploy: app on Render free, Postgres with pgvector on a free managed tier (Neon or Supabase); query-time embedding model must fit the free host (decided by M3 numbers).
 - [ ] README for clients: diagrams, eval table, cost per question, limitations (same style as P1).
 - [ ] 2-minute video and case-study sentence.
-- [ ] Separate GitHub repo.
+- [x] Separate GitHub repo: https://github.com/Yv4cs/Financial-RAG
 
 ## Definition of done for P2
 - [ ] Retrieval and answer numbers on the 100-question test set, run once.
