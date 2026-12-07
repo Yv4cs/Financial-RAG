@@ -1,0 +1,16 @@
+{
+ "about": "Hand-labelled table rows on DEV evidence pages only (never test), used to compare text extraction modes in scripts/compare_extraction.py. page is 0-based like FinanceBench. value and year are copied exactly as printed in the PDF; year is the column header of the fiscal year the question asks about.",
+ "checks": [
+  {"qid": "financebench_id_08286", "doc": "AMAZON_2019_10K", "page": 37, "label": "Net income", "value": "11,588", "year": "2019"},
+  {"qid": "financebench_id_04417", "doc": "BESTBUY_2019_10K", "page": 51, "label": "Merchandise inventories", "value": "5,409", "year": "February 2, 2019"},
+  {"qid": "financebench_id_03838", "doc": "BLOCK_2020_10K", "page": 85, "label": "Total net revenue", "value": "9,497,578", "year": "2020"},
+  {"qid": "financebench_id_07661", "doc": "BLOCK_2020_10K", "page": 89, "label": "Net cash provided by operating activities", "value": "381,603", "year": "2020"},
+  {"qid": "financebench_id_10285", "doc": "BOEING_2018_10K", "page": 51, "label": "Property, plant and equipment, net", "value": "12,645", "year": "2018"},
+  {"qid": "financebench_id_03282", "doc": "NETFLIX_2017_10K", "page": 44, "label": "Total current liabilities", "value": "5,466,312", "year": "2017"},
+  {"qid": "financebench_id_03531", "doc": "NIKE_2019_10K", "page": 53, "label": "Total current assets", "value": "16,525", "year": "2019"},
+  {"qid": "financebench_id_10499", "doc": "KRAFTHEINZ_2019_10K", "page": 51, "label": "Inventories", "value": "2,721", "year": "December 28, 2019"},
+  {"qid": "financebench_id_06247", "doc": "WALMART_2018_10K", "page": 58, "label": "Inventories", "value": "43,783", "year": "2018"},
+  {"qid": "financebench_id_06272", "doc": "COCACOLA_2022_10K", "page": 65, "label": "Dividends", "value": "(7,616)", "year": "2022"},
+  {"qid": "financebench_id_04735", "doc": "ADOBE_2015_10K", "page": 62, "label": "Net cash provided by operating activities", "value": "1,469,502", "year": "2015"}
+ ]
+}

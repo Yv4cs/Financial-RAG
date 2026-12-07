@@ -3,7 +3,10 @@ name = "finrag"
 version = "0.0.1"
 description = "Chat with financial reports, with page citations (RAG), measured on FinanceBench"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "psycopg[binary]>=3.3.9",
+    "pymupdf>=2.2",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -11,3 +14,8 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/finrag"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
