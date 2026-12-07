@@ -4,8 +4,13 @@ version = "0.0.1"
 description = "Chat with financial reports, with page citations (RAG), measured on FinanceBench"
 requires-python = ">=3.11"
 dependencies = [
+    "anthropic>=2.17.0",
+    "bm25s>=0.3.17",
     "psycopg[binary]>=3.3.9",
     "pymupdf>=2.2",
+    "pystemmer>=3.1.0",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.11.0",
 ]
 
 [build-system]
@@ -19,3 +24,12 @@ packages = ["src/finrag"]
 dev = [
     "pytest>=9.2.0",
 ]
+
+# PyTorch from the CUDA 12.8 index: the RTX 5060 Ti (Blackwell, sm_120) needs CUDA >= 12.8 builds.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

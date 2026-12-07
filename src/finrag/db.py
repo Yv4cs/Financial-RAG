@@ -12,8 +12,12 @@ DEFAULT_URL = "postgresql://finrag:finrag-local-only@127.0.0.1:5433/finrag"
 SCHEMA = Path(__file__).with_name("schema.sql")
 
 
-def connect() -> psycopg.Connection:
-    return psycopg.connect(os.environ.get("FINRAG_DB_URL", DEFAULT_URL))
+def connect(autocommit: bool = False) -> psycopg.Connection:
+    """autocommit=True: every statement commits on its own and `conn.transaction()` opens a
+    real transaction. Without it, the first SELECT opens a transaction that stays open, and
+    any later `conn.transaction()` is only a savepoint inside it: nothing is committed until
+    the connection closes."""
+    return psycopg.connect(os.environ.get("FINRAG_DB_URL", DEFAULT_URL), autocommit=autocommit)
 
 
 def init_schema(conn: psycopg.Connection) -> None:

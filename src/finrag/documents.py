@@ -6,6 +6,7 @@ Best Buy's FY2019 inventories from FY2018's, or from another retailer's.
 """
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -24,6 +25,26 @@ class Document:
     @property
     def pdf(self) -> Path:
         return PDF_DIR / f"{self.doc_name}.pdf"
+
+    @property
+    def label(self) -> str:
+        """Human description of the report, e.g. "Pfizer 10-Q quarterly report, Q2 fiscal 2023".
+
+        The quarter and the 8-K date are only in the file name (PFIZER_2023Q2_10Q,
+        AMCOR_2022_8K_dated-2022-07-01), so they are read from there.
+        """
+        quarter = re.search(r"(\d{4})Q([1-4])", self.doc_name)
+        dated = re.search(r"dated[-_](\d{4}-\d{2}-\d{2})", self.doc_name)
+        kind = self.doc_type.lower()
+        if kind == "10k":
+            return f"{self.company} 10-K annual report, fiscal year {self.fiscal_year}"
+        if kind == "10q":
+            q = f"Q{quarter.group(2)} " if quarter else ""
+            return f"{self.company} 10-Q quarterly report, {q}fiscal {self.fiscal_year}"
+        if kind == "8k":
+            return f"{self.company} 8-K current report" + (f" dated {dated.group(1)}" if dated else "")
+        q = f"Q{quarter.group(2)} " if quarter else ""
+        return f"{self.company} earnings release, {q}fiscal {self.fiscal_year}"
 
 
 def _jsonl(path: Path) -> list[dict]:

@@ -13,7 +13,7 @@ import argparse
 import time
 from collections import Counter
 
-from finrag.chunking import STRATEGIES, chunk
+from finrag.chunking import STRATEGIES, chunk, header
 from finrag.db import connect, init_schema
 from finrag.documents import load_documents
 from finrag.pdf import EXTRACTIONS, read_pages
@@ -38,7 +38,7 @@ def main() -> None:
     with connect() as conn:
         init_schema(conn)
         for i, d in enumerate(docs, 1):
-            pages = read_pages(d.pdf, args.extraction, headings="heading" in args.strategies)
+            pages = read_pages(d.pdf, args.extraction)  # headings: section names for heading and fixed chunks
             empty = sum(1 for p in pages if not p.text)
             with conn.transaction():
                 conn.execute("DELETE FROM documents WHERE doc_name = %s", (d.doc_name,))  # cascades to chunks
@@ -49,13 +49,14 @@ def main() -> None:
                 )
                 counts = {}
                 with conn.cursor() as cur, cur.copy(
-                    "COPY chunks (doc_name, strategy, page, seq, section, text, n_words) FROM STDIN"
+                    "COPY chunks (doc_name, strategy, page, seq, section, header, text, n_words) FROM STDIN"
                 ) as copy:
                     for strategy in args.strategies:
                         chunks = chunk(pages, strategy)
                         counts[strategy] = len(chunks)
                         for c in chunks:
-                            copy.write_row((d.doc_name, strategy, c.page, c.seq, c.section, c.text, c.n_words))
+                            copy.write_row((d.doc_name, strategy, c.page, c.seq, c.section, header(d.label, c.section),
+                                            c.text, c.n_words))
             totals.update(counts)
             totals["pages"] += len(pages)
             totals["empty pages"] += empty

@@ -1,0 +1,1578 @@
+{
+ "run": "dev_haiku-5-5_wrong-report_k10_medium",
+ "setting": "wrong-report",
+ "model": "claude-haiku-5-5",
+ "judge_model": "claude-haiku-5-5",
+ "rows": [
+  {
+   "id": "financebench_id_00080",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "PEPSICO_2022_10K",
+     65
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00120098,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7779,
+    "output_tokens": 822,
+    "output_tokens_details": {
+     "thinking_tokens": 401
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00206",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "JOHNSON_JOHNSON_2022_10K",
+     46
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00118308,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6300,
+    "output_tokens": 1082,
+    "output_tokens_details": {
+     "thinking_tokens": 659
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00283",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009107800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7552,
+    "output_tokens": 287,
+    "output_tokens_details": {
+     "thinking_tokens": 125
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00288",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009623800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7518,
+    "output_tokens": 397,
+    "output_tokens_details": {
+     "thinking_tokens": 226
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00394",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0012771800000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 10946,
+    "output_tokens": 341,
+    "output_tokens_details": {
+     "thinking_tokens": 166
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00438",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMAZON_2019_10K",
+     24
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0010073800000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6578,
+    "output_tokens": 675,
+    "output_tokens_details": {
+     "thinking_tokens": 377
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00476",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009794800000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7829,
+    "output_tokens": 369,
+    "output_tokens_details": {
+     "thinking_tokens": 216
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00494",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00075648,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 5954,
+    "output_tokens": 298,
+    "output_tokens_details": {
+     "thinking_tokens": 145
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00517",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008984800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7264,
+    "output_tokens": 320,
+    "output_tokens_details": {
+     "thinking_tokens": 154
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00606",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008869800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7009,
+    "output_tokens": 348,
+    "output_tokens_details": {
+     "thinking_tokens": 113
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00669",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00106218,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7606,
+    "output_tokens": 579,
+    "output_tokens_details": {
+     "thinking_tokens": 273
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00711",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00101618,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7346,
+    "output_tokens": 539,
+    "output_tokens_details": {
+     "thinking_tokens": 256
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00720",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009110800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6125,
+    "output_tokens": 573,
+    "output_tokens_details": {
+     "thinking_tokens": 324
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00724",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00091708,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7330,
+    "output_tokens": 344,
+    "output_tokens_details": {
+     "thinking_tokens": 126
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00790",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00086398,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6064,
+    "output_tokens": 491,
+    "output_tokens_details": {
+     "thinking_tokens": 253
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00822",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "GENERALMILLS_2022_10K",
+     91
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00102888,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6498,
+    "output_tokens": 734,
+    "output_tokens_details": {
+     "thinking_tokens": 328
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00956",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00098798,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7734,
+    "output_tokens": 405,
+    "output_tokens_details": {
+     "thinking_tokens": 148
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_00995",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008114800000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6639,
+    "output_tokens": 271,
+    "output_tokens_details": {
+     "thinking_tokens": 105
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01028",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0007157800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 5407,
+    "output_tokens": 326,
+    "output_tokens_details": {
+     "thinking_tokens": 178
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01079",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009024800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7609,
+    "output_tokens": 259,
+    "output_tokens_details": {
+     "thinking_tokens": 94
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01107",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008591800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6896,
+    "output_tokens": 315,
+    "output_tokens_details": {
+     "thinking_tokens": 98
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01148",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009991800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 8246,
+    "output_tokens": 325,
+    "output_tokens_details": {
+     "thinking_tokens": 208
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01198",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008743800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7083,
+    "output_tokens": 308,
+    "output_tokens_details": {
+     "thinking_tokens": 130
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01346",
+   "type": "domain-relevant",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0007980800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6035,
+    "output_tokens": 365,
+    "output_tokens_details": {
+     "thinking_tokens": 224
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01482",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0010119800000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7924,
+    "output_tokens": 415,
+    "output_tokens_details": {
+     "thinking_tokens": 259
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01487",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00097128,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7522,
+    "output_tokens": 414,
+    "output_tokens_details": {
+     "thinking_tokens": 178
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01488",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008808800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6663,
+    "output_tokens": 405,
+    "output_tokens_details": {
+     "thinking_tokens": 215
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01858",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0007993800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6733,
+    "output_tokens": 228,
+    "output_tokens_details": {
+     "thinking_tokens": 115
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01911",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008689800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6739,
+    "output_tokens": 366,
+    "output_tokens_details": {
+     "thinking_tokens": 130
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01912",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008889800000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7389,
+    "output_tokens": 276,
+    "output_tokens_details": {
+     "thinking_tokens": 133
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01928",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008927800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7137,
+    "output_tokens": 334,
+    "output_tokens_details": {
+     "thinking_tokens": 140
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_01935",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008161800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6526,
+    "output_tokens": 303,
+    "output_tokens_details": {
+     "thinking_tokens": 145
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_02419",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00092708,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7685,
+    "output_tokens": 293,
+    "output_tokens_details": {
+     "thinking_tokens": 139
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_02987",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008899800000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6474,
+    "output_tokens": 461,
+    "output_tokens_details": {
+     "thinking_tokens": 206
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_03282",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009448800000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7023,
+    "output_tokens": 461,
+    "output_tokens_details": {
+     "thinking_tokens": 288
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_03531",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008853800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6508,
+    "output_tokens": 445,
+    "output_tokens_details": {
+     "thinking_tokens": 290
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_03838",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00088268,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6751,
+    "output_tokens": 391,
+    "output_tokens_details": {
+     "thinking_tokens": 235
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_03849",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00097318,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7546,
+    "output_tokens": 413,
+    "output_tokens_details": {
+     "thinking_tokens": 167
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_04080",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0007742800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6167,
+    "output_tokens": 291,
+    "output_tokens_details": {
+     "thinking_tokens": 133
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_04254",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0007956800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 5816,
+    "output_tokens": 404,
+    "output_tokens_details": {
+     "thinking_tokens": 203
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_04417",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0008588800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6198,
+    "output_tokens": 454,
+    "output_tokens_details": {
+     "thinking_tokens": 287
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_04735",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00097628,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6792,
+    "output_tokens": 570,
+    "output_tokens_details": {
+     "thinking_tokens": 270
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_05915",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009624800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6894,
+    "output_tokens": 522,
+    "output_tokens_details": {
+     "thinking_tokens": 226
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_06247",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009370800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7345,
+    "output_tokens": 381,
+    "output_tokens_details": {
+     "thinking_tokens": 171
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_06272",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009399800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7569,
+    "output_tokens": 342,
+    "output_tokens_details": {
+     "thinking_tokens": 138
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_06655",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0007686800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 5571,
+    "output_tokens": 399,
+    "output_tokens_details": {
+     "thinking_tokens": 190
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_07661",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00075978,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 6122,
+    "output_tokens": 271,
+    "output_tokens_details": {
+     "thinking_tokens": 108
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_08286",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00103818,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 8221,
+    "output_tokens": 408,
+    "output_tokens_details": {
+     "thinking_tokens": 265
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_10285",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009339800000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7044,
+    "output_tokens": 435,
+    "output_tokens_details": {
+     "thinking_tokens": 257
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  },
+  {
+   "id": "financebench_id_10499",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0009217800000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1208,
+    "inference_geo": "global",
+    "input_tokens": 7017,
+    "output_tokens": 416,
+    "output_tokens_details": {
+     "thinking_tokens": 151
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "wrong-report"
+  }
+ ]
+}

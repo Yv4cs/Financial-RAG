@@ -1,0 +1,2344 @@
+{
+ "run": "dev_haiku-5-5_auto_k10_medium_v2",
+ "setting": "auto",
+ "model": "claude-haiku-5-5",
+ "judge_model": "claude-haiku-5-5",
+ "rows": [
+  {
+   "id": "financebench_id_00080",
+   "type": "domain-relevant",
+   "final": "Yes, positive working capital of $12,416 million at December 31, 2022 (reported basis; about $16,166 million excluding customer funds balances)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "PAYPAL_2022_10K",
+     60
+    ],
+    [
+     "PAYPAL_2022_10K",
+     64
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0015434250000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 1457
+    },
+    "cache_creation_input_tokens": 1457,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 7368,
+    "output_tokens": 1249,
+    "output_tokens_details": {
+     "thinking_tokens": 709
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "12,416",
+     "computed"
+    ],
+    [
+     "31,",
+     "quoted"
+    ],
+    [
+     "16,166",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "incorrect",
+   "how": "judge",
+   "judge_reason": "The candidate concludes working capital is positive, matching the reference's conclusion. However, its headline figure of $12,416M (and adjusted $16,166M) differs from the reference's $1.6Bn; the reference's computation includes different line items and a different total, so the stated key figure does not agree."
+  },
+  {
+   "id": "financebench_id_00206",
+   "type": "domain-relevant",
+   "final": "Not applicable. JPMorgan does not report gross margin; its income statement has no cost of sales or gross profit line.",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "JPMORGAN_2022_10K",
+     45
+    ],
+    [
+     "JPMORGAN_2022_10K",
+     291
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0016085700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8135,
+    "output_tokens": 1561,
+    "output_tokens_details": {
+     "thinking_tokens": 908
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The reference states gross margin is not a relevant metric for JPM as a financial institution; the candidate reaches the same conclusion, explaining there is no cost of sales or gross profit line and that the metric doesn't apply."
+  },
+  {
+   "id": "financebench_id_00283",
+   "type": "novel-generated",
+   "final": "~$70 million (remaining, derived from ~$700 million total with ~90% incurred as of Q2 2023)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "Pfizer_2023Q2_10Q",
+     40
+    ],
+    [
+     "PFIZER_2021_10K",
+     31
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00131557,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7660,
+    "output_tokens": 1070,
+    "output_tokens_details": {
+     "thinking_tokens": 656
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "70",
+     "computed"
+    ],
+    [
+     "700",
+     "quoted"
+    ],
+    [
+     "90",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "incorrect",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_00288",
+   "type": "novel-generated",
+   "final": "Yes, a $781 million decrease (from $1,874 million to $1,093 million)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "BESTBUY_2024Q2_10Q",
+     19
+    ],
+    [
+     "BESTBUY_2023_10K",
+     28
+    ],
+    [
+     "BESTBUY_2024Q2_10Q",
+     7
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00113787,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 5648,
+    "output_tokens": 1117,
+    "output_tokens_details": {
+     "thinking_tokens": 651
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "781",
+     "computed"
+    ],
+    [
+     "1,874",
+     "quoted"
+    ],
+    [
+     "1,093",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate concludes there was a drop and computes about 41.7%, matching the reference's ~42% decline between FY2023 year-end and Q2 FY2024, using the same $1,874M to $1,093M figures implied by the reference justification."
+  },
+  {
+   "id": "financebench_id_00394",
+   "type": "novel-generated",
+   "final": "Corporate & Investment Bank ($3,725 million)",
+   "stop_reason": "end_turn",
+   "cited": [],
+   "cites_gold_page": false,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0015813700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 9658,
+    "output_tokens": 1202,
+    "output_tokens_details": {
+     "thinking_tokens": 828
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "partly",
+   "verify_numbers": [
+    [
+     "3,725",
+     "in_context"
+    ]
+   ],
+   "flag": "Check this answer: 3,725 appears in the retrieved pages but not in the passages it cites.",
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate names Corporate & Investment Bank with $3,725 million, matching the reference, and its listed figures (3,100; 1,004; 994) agree with the reference justification. The extra Corporate segment caveat does not contradict the reference's conclusion."
+  },
+  {
+   "id": "financebench_id_00438",
+   "type": "domain-relevant",
+   "final": "No. Adobe's FY2022 operating margin was 34.6%, down from 36.8% in FY2021 (and up from 32.9% in FY2020).",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "ADOBE_2022_10K",
+     53
+    ],
+    [
+     "ADOBE_2022_10K",
+     39
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0014785700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8135,
+    "output_tokens": 1301,
+    "output_tokens_details": {
+     "thinking_tokens": 506
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "34.6",
+     "computed"
+    ],
+    [
+     "36.8",
+     "computed"
+    ],
+    [
+     "32.9",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate concludes No, and states FY2022 operating margin of 34.6% down from 36.8% in FY2021, a 2.2-point drop, matching the reference's figures and conclusion. The extra FY2020 data and commentary do not contradict the reference."
+  },
+  {
+   "id": "financebench_id_00476",
+   "type": "domain-relevant",
+   "final": "None. Only common shares (AXP, NYSE) are registered; no debt securities are listed.",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMERICANEXPRESS_2022_10K",
+     0
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0014021700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8871,
+    "output_tokens": 1001,
+    "output_tokens_details": {
+     "thinking_tokens": 673
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate concludes no debt securities are registered to trade on an exchange under American Express' name in 2022, matching the reference answer of 'There are none'. It also notes only common shares appear under Section 12(b), consistent with the reference justification."
+  },
+  {
+   "id": "financebench_id_00494",
+   "type": "novel-generated",
+   "final": "787 rising gradually to 5 per month in 2023; 777X production resuming in 2023; 737 gradual increase from 31 per month, with no 2023 figure given.",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "BOEING_2022_10K",
+     8
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0012349700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 6684,
+    "output_tokens": 1104,
+    "output_tokens_details": {
+     "thinking_tokens": 658
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "787",
+     "quoted"
+    ],
+    [
+     "5",
+     "quoted"
+    ],
+    [
+     "777",
+     "quoted"
+    ],
+    [
+     "737",
+     "quoted"
+    ],
+    [
+     "31",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The reference says Boeing forecasts production rate increases for the 737, 777X and 787 in 2023; the candidate covers all three programs with the same direction (787 gradual increase, 777X resuming, 737 gradual increase). The candidate's added specifics (5 per month, 31 per month) are extra detail that does not contradict the reference."
+  },
+  {
+   "id": "financebench_id_00517",
+   "type": "domain-relevant",
+   "final": "Yes. Sales of products (83.9%), Commercial Airplanes (38.8%), Defense, Space & Security (34.8%), and Global Services (26.4%) each exceed 20% of FY2022 revenue of $66,608 million.",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "BOEING_2022_10K",
+     54
+    ],
+    [
+     "BOEING_2022_10K",
+     62
+    ],
+    [
+     "BOEING_2022_10K",
+     23
+    ],
+    [
+     "BOEING_2022_10K",
+     30
+    ],
+    [
+     "BOEING_2022_10K",
+     36
+    ],
+    [
+     "BOEING_2022_10K",
+     39
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0014954700000000003,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7749,
+    "output_tokens": 1412,
+    "output_tokens_details": {
+     "thinking_tokens": 671
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "83.9",
+     "computed"
+    ],
+    [
+     "38.8",
+     "computed"
+    ],
+    [
+     "34.8",
+     "computed"
+    ],
+    [
+     "26.4",
+     "computed"
+    ],
+    [
+     "20",
+     "quoted"
+    ],
+    [
+     "66,608",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate concludes yes and identifies Commercial Airplanes (39%), Defense, Space & Security (35%), and Global Services (26%) with matching figures, which covers the reference's three categories. It additionally cites product sales (83.9%), which is extra detail not contradicting the reference."
+  },
+  {
+   "id": "financebench_id_00606",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "ULTABEAUTY_2023Q4_EARNINGS",
+     1
+    ],
+    [
+     "ULTABEAUTY_2023_10K",
+     36
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00133737,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7283,
+    "output_tokens": 1189,
+    "output_tokens_details": {
+     "thinking_tokens": 809
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "NOT FOUND"
+  },
+  {
+   "id": "financebench_id_00669",
+   "type": "domain-relevant",
+   "final": "Gross margin fell about 0.9 points to 67.3% (from 68.2%), driven by higher cost of products sold: COVID-19 vaccine exit costs, FX in Pharma, and commodity inflation, partly offset by Consumer Health supply chain benefits.",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+     10
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K",
+     33
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00179377,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7782,
+    "output_tokens": 2002,
+    "output_tokens_details": {
+     "thinking_tokens": 1060
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "0.9",
+     "quoted"
+    ],
+    [
+     "67.3",
+     "quoted"
+    ],
+    [
+     "68.2",
+     "quoted"
+    ],
+    [
+     "19",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate names the same drivers as the reference (COVID-19 vaccine manufacturing exit costs, Pharmaceutical currency impacts, MedTech and Consumer Health commodity inflation, partly offset by Consumer Health supply chain benefits) and reaches the same conclusion that gross margin is a usable metric with caveats. It adds extra figures (67.3% vs 68.2%) that do not contradict the reference, though the reference does not state them."
+  },
+  {
+   "id": "financebench_id_00711",
+   "type": "domain-relevant",
+   "final": "2.72x (about 2.7 times; roughly every 134 days) on average inventory",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "JOHNSON_JOHNSON_2022_10K",
+     46
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K",
+     57
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0015119700000000003,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8519,
+    "output_tokens": 1291,
+    "output_tokens_details": {
+     "thinking_tokens": 710
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "2.72",
+     "computed"
+    ],
+    [
+     "2.7",
+     "quoted"
+    ],
+    [
+     "134",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate reaches the same figure as the reference: cost of products sold $31,089M over average inventory of $11,435M gives 2.72x, which rounds to the reference's 2.7 times. It also states that the ratio is meaningful for J&J, which matches the reference's implicit treatment of the ratio as valid."
+  },
+  {
+   "id": "financebench_id_00720",
+   "type": "domain-relevant",
+   "final": "Gross margin is not a reported metric for American Express in FY2022; no gross margin change to explain.",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMERICANEXPRESS_2022_10K",
+     95
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K",
+     44
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K",
+     48
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0013969700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7584,
+    "output_tokens": 1248,
+    "output_tokens_details": {
+     "thinking_tokens": 549
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The reference says performance is not measured through gross margin (measured via net interest margin for a financial services firm). The candidate concludes gross margin is not a reported metric and not useful for this financial services business, which agrees, though it does not mention net interest margin specifically and includes extra detail on revenues and expenses that does not contradict the reference."
+  },
+  {
+   "id": "financebench_id_00724",
+   "type": "novel-generated",
+   "final": "Developed Rest of World (down 74%)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "Pfizer_2023Q2_10Q",
+     37
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00132527,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 9112,
+    "output_tokens": 799,
+    "output_tokens_details": {
+     "thinking_tokens": 457
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "74",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate names Developed Rest of World as the region with the steepest year-over-year percentage decline in Q2 2023, matching the reference answer. The extra figures and comparisons do not contradict the reference."
+  },
+  {
+   "id": "financebench_id_00790",
+   "type": "domain-relevant",
+   "final": "No. Capex was about 0.8% of FY2022 revenue (about $2.7 billion of $322.5 billion).",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "CVSHEALTH_2022_10K",
+     88
+    ],
+    [
+     "CVSHEALTH_2022_10K",
+     107
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00140527,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8082,
+    "output_tokens": 1165,
+    "output_tokens_details": {
+     "thinking_tokens": 487
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "0.8",
+     "quoted"
+    ],
+    [
+     "2.7",
+     "quoted"
+    ],
+    [
+     "322.5",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "incorrect",
+   "how": "judge",
+   "judge_reason": "The reference concludes CVS is capital-intensive (yes), supported by ROA of 1.82% and fixed assets/total assets around 5.6%. The candidate concludes No, based on capex-to-revenue of 0.8%, and explicitly says it lacks balance sheet data, so it reaches the opposite conclusion and omits the key asset-based figures."
+  },
+  {
+   "id": "financebench_id_00822",
+   "type": "novel-generated",
+   "final": "Yes, Richard A. Johnson (16,105,005 votes against)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "FOOTLOCKER_2022_8K_dated-2022-05-20",
+     1
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00116287,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 6513,
+    "output_tokens": 994,
+    "output_tokens_details": {
+     "thinking_tokens": 656
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "16,105,005",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate identifies Richard A. Johnson as the nominee with substantially more votes against, matching the reference's conclusion and the roughly 16.1 million against figure. Its claim that the next-highest was about 6.1 million (Dona D. Young at 6,074,467) agrees with the reference's comparison."
+  },
+  {
+   "id": "financebench_id_00956",
+   "type": "domain-relevant",
+   "final": "No. Reported FY2022 sales grew 1.3% and net earnings fell 14.1%, so it does not look like a high-growth company.",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+     0
+    ],
+    [
+     "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+     10
+    ],
+    [
+     "JOHNSON_JOHNSON_2022_10K",
+     49
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0014676700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7711,
+    "output_tokens": 1364,
+    "output_tokens_details": {
+     "thinking_tokens": 536
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "1.3",
+     "quoted"
+    ],
+    [
+     "14.1",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate concludes No and explicitly states reported FY2022 sales grew 1.3%, matching the reference's key figure and conclusion; the extra details on earnings and operational growth do not contradict the reference."
+  },
+  {
+   "id": "financebench_id_00995",
+   "type": "domain-relevant",
+   "final": "CPUs, GPUs, APUs, FPGAs/Adaptive SoCs, DPUs, chipsets, embedded and semi-custom SoCs, and development services/IP licensing",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMD_2022_10K",
+     59
+    ],
+    [
+     "AMD_2022_10K",
+     10
+    ],
+    [
+     "AMD_2022_10K",
+     7
+    ],
+    [
+     "AMD_2022_10K",
+     42
+    ],
+    [
+     "AMD_2022_10K",
+     5
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0016554700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7594,
+    "output_tokens": 1763,
+    "output_tokens_details": {
+     "thinking_tokens": 618
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate covers the reference's main items: CPUs, GPUs, APUs, chipsets, FPGAs, Adaptive SoCs, DPUs, semi-custom SoCs, embedded processors, and development services. It adds extra detail (brand names, customer segments) that does not contradict the reference."
+  },
+  {
+   "id": "financebench_id_01028",
+   "type": "domain-relevant",
+   "final": "United States; EMEA, APAC and LACC regions (with the largest non-U.S. concentrations in the UK, Japan, EU, Australia, Canada and Mexico)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMERICANEXPRESS_2022_10K",
+     154
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K",
+     151
+    ],
+    [
+     "AMERICANEXPRESS_2022_10K",
+     5
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0013840700000000003,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8215,
+    "output_tokens": 1096,
+    "output_tokens_details": {
+     "thinking_tokens": 552
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate names the same four geographies as the reference (United States, EMEA, APAC, LACC), matching the reference answer. The additional revenue figures and country details are extra context that does not contradict the reference."
+  },
+  {
+   "id": "financebench_id_01079",
+   "type": "domain-relevant",
+   "final": "Named acquisitions NOT FOUND; business acquisition cash outlay was $121 million in FY2023 and nil in FY2022 and FY2021.",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMCOR_2023_10K",
+     52
+    ],
+    [
+     "AMCOR_2023Q2_10Q",
+     7
+    ],
+    [
+     "AMCOR_2023Q4_EARNINGS",
+     1
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.00155017,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7641,
+    "output_tokens": 1543,
+    "output_tokens_details": {
+     "thinking_tokens": 1017
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "121",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "incorrect",
+   "how": "judge",
+   "judge_reason": "The reference names three specific FY2023 acquisitions (Czech flexibles company, Shanghai medical device packaging site, New Zealand protein packaging machine maker). The candidate states it cannot identify any acquired businesses and gives only cash figures, so it misses all key named items."
+  },
+  {
+   "id": "financebench_id_01107",
+   "type": "domain-relevant",
+   "final": "Yes \u2013 opioid litigation and securities/ERISA class actions (2020\u20132022); 2021 and 2020 reports not in results",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "CVSHEALTH_2022_10K",
+     107
+    ],
+    [
+     "CVSHEALTH_2022_10K",
+     173
+    ],
+    [
+     "CVSHEALTH_2022_10K",
+     57
+    ],
+    [
+     "CVSHEALTH_2022_10K",
+     176
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00189327,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7567,
+    "output_tokens": 2244,
+    "output_tokens_details": {
+     "thinking_tokens": 1087
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "incorrect",
+   "how": "judge",
+   "judge_reason": "The candidate concludes yes and identifies opioid litigation with the $4.3 billion remediation and $625 million attorneys' fees figures, which match the reference. It omits the usual and customary pricing and PBM litigation areas named in the reference, so it does not cover the main items."
+  },
+  {
+   "id": "financebench_id_01148",
+   "type": "domain-relevant",
+   "final": "Packaging (flexible and rigid packaging, specialty cartons, and closures)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMCOR_2023_10K",
+     54
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": false,
+   "cost_usd": 0.0011054700000000003,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7639,
+    "output_tokens": 654,
+    "output_tokens_details": {
+     "thinking_tokens": 419
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate states Amcor operates in the packaging industry, which matches the reference's description of Amcor as a global leader in packaging production; the extra detail about segments and end markets does not contradict the reference."
+  },
+  {
+   "id": "financebench_id_01198",
+   "type": "domain-relevant",
+   "final": "Xilinx-driven Embedded growth and higher Data Center (EPYC) and Gaming sales, partly offset by lower Client revenue",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMD_2022_10K",
+     48
+    ],
+    [
+     "AMD_2022_10K",
+     42
+    ],
+    [
+     "AMD_2022_10K",
+     47
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00138417,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7016,
+    "output_tokens": 1336,
+    "output_tokens_details": {
+     "thinking_tokens": 823
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The reference names EPYC server processor sales, higher semi-custom sales, and Xilinx embedded inclusion as drivers; the candidate covers all three (EPYC in Data Center, semi-custom in Gaming, Xilinx in Embedded) and adds a Client offset that does not contradict the reference."
+  },
+  {
+   "id": "financebench_id_01346",
+   "type": "domain-relevant",
+   "final": "2.7 percentage points (increase, from 20.2% to 22.9%)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "CORNING_2022_10K",
+     76
+    ],
+    [
+     "CORNING_2022_10K",
+     31
+    ],
+    [
+     "CORNING_2022_10K",
+     57
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00122067,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7051,
+    "output_tokens": 1002,
+    "output_tokens_details": {
+     "thinking_tokens": 418
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "2.7",
+     "quoted"
+    ],
+    [
+     "20.2",
+     "quoted"
+    ],
+    [
+     "22.9",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "incorrect",
+   "how": "judge",
+   "judge_reason": "The reference states the rate moved from 20% in FY2021 to 23% in FY2022, implying about a 3-point increase. The candidate reports 20.2% to 22.9%, an increase of 2.7 points, and notes the MD&A rounds to 23% and 20%. The direction agrees, but the candidate's stated change (2.7 points) differs from the reference's implied 3-point change."
+  },
+  {
+   "id": "financebench_id_01482",
+   "type": "novel-generated",
+   "final": "Defeated (rejected): 977,228,788 against vs. 19,718,780 for",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "PEPSICO_2023_8K_dated-2023-05-05",
+     3
+    ],
+    [
+     "PEPSICO_2023_8K_dated-2023-05-05",
+     2
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00103617,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 5571,
+    "output_tokens": 929,
+    "output_tokens_details": {
+     "thinking_tokens": 646
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "partly",
+   "verify_numbers": [
+    [
+     "977,228,788",
+     "in_context"
+    ],
+    [
+     "19,718,780",
+     "in_context"
+    ]
+   ],
+   "flag": "Check this answer: 977,228,788, 19,718,780 appears in the retrieved pages but not in the passages it cites.",
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate reaches the same conclusion as the reference, that the proposal was defeated/rejected at the May 3, 2023 AGM. The additional vote tallies are extra detail not contradicted by the reference, so they do not conflict."
+  },
+  {
+   "id": "financebench_id_01487",
+   "type": "novel-generated",
+   "final": "Yes, up about 0.1 percentage points (20.1% vs. 20.0%)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+     9
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00141577,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 9827,
+    "output_tokens": 837,
+    "output_tokens_details": {
+     "thinking_tokens": 479
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "0.1",
+     "quoted"
+    ],
+    [
+     "20.1",
+     "quoted"
+    ],
+    [
+     "20.0",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate concludes yes, with net earnings as a percent of sales rising from 20.0% in Q2 FY2022 to 20.1% in Q2 FY2023, matching the reference's conclusion and figures (20% to 20.1%). Its extra detail on dollar amounts does not contradict the reference."
+  },
+  {
+   "id": "financebench_id_01488",
+   "type": "novel-generated",
+   "final": "Consumer Health business (now Kenvue Inc.)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+     3
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00119227,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8647,
+    "output_tokens": 626,
+    "output_tokens_details": {
+     "thinking_tokens": 455
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate identifies the consumer business, which it names as Consumer Health (now Kenvue), matching the reference's Consumer Health segment. The extra details about the gain and filing date do not contradict the reference."
+  },
+  {
+   "id": "financebench_id_01858",
+   "type": "novel-generated",
+   "final": "Yes, the dividend has risen consistently, with one dip in 2015 declared dividends per share.",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "3M_2023Q2_10Q",
+     72
+    ],
+    [
+     "3M_2018_10K",
+     13
+    ],
+    [
+     "3M_2022_10K",
+     68
+    ],
+    [
+     "3M_2023Q2_10Q",
+     13
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00148777,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7807,
+    "output_tokens": 1385,
+    "output_tokens_details": {
+     "thinking_tokens": 679
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate concludes yes, 3M maintains a stable dividend trend, matching the reference, and cites the 65th consecutive year of dividend increases. It adds a 2015 declared-dividend dip and gaps for 2019, which are extra detail not contradicting the reference's core claim of consecutive increases."
+  },
+  {
+   "id": "financebench_id_01911",
+   "type": "novel-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "MGMRESORTS_2022_10K",
+     41
+    ],
+    [
+     "MGMRESORTS_2022Q4_EARNINGS",
+     13
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0013740700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7040,
+    "output_tokens": 1311,
+    "output_tokens_details": {
+     "thinking_tokens": 857
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "NOT FOUND"
+  },
+  {
+   "id": "financebench_id_01912",
+   "type": "novel-generated",
+   "final": "MGM China (net revenue down about 44% in FY2022)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "MGMRESORTS_2022_10K",
+     37
+    ],
+    [
+     "MGMRESORTS_2022Q4_EARNINGS",
+     12
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0013593700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7058,
+    "output_tokens": 1278,
+    "output_tokens_details": {
+     "thinking_tokens": 747
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "44",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate concludes MGM China had the worst topline performance with a 44% decline, matching the reference, and the other regions (Las Vegas Strip, Regional Operations) grew as the reference states. The additional figures are extra detail that does not contradict the reference."
+  },
+  {
+   "id": "financebench_id_01928",
+   "type": "novel-generated",
+   "final": "$2,018 million",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMCOR_2023Q4_EARNINGS",
+     11
+    ],
+    [
+     "AMCOR_2023_10K",
+     34
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0012729700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8269,
+    "output_tokens": 863,
+    "output_tokens_details": {
+     "thinking_tokens": 477
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "2,018",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate states FY2023 Adjusted EBITDA as $2,018 million, matching the reference answer exactly. Its additional reconciliation details are extra context and do not contradict the reference."
+  },
+  {
+   "id": "financebench_id_01935",
+   "type": "novel-generated",
+   "final": "Substituting Amcor Flexibles North America for Amcor Finance (USA) as issuer of the 2026 and 2028 guaranteed senior notes, via supplemental indentures dated June 30, 2022",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMCOR_2022_8K_dated-2022-07-01",
+     1
+    ],
+    [
+     "AMCOR_2022_8K_dated-2022-07-01",
+     6
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0014684700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7129,
+    "output_tokens": 1482,
+    "output_tokens_details": {
+     "thinking_tokens": 788
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "30,",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "judge",
+   "judge_reason": "The candidate identifies the same core agenda as the reference: supplemental indentures substituting Amcor Flexibles North America as issuer for Amcor Finance (USA) on the 2026 and 2028 Guaranteed Senior Notes, with assumption of covenants. Extra detail about exhibits, trustee, and Section 901 does not contradict the reference."
+  },
+  {
+   "id": "financebench_id_02419",
+   "type": "novel-generated",
+   "final": "No new large segment spin-off disclosed; only residual Upjohn separation costs (Upjohn spin-off completed Nov 2020)",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "Pfizer_2023Q2_10Q",
+     40
+    ],
+    [
+     "Pfizer_2023Q2_10Q",
+     36
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00152567,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7786,
+    "output_tokens": 1465,
+    "output_tokens_details": {
+     "thinking_tokens": 758
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "incorrect",
+   "how": "judge",
+   "judge_reason": "The reference says Pfizer is spinning off Upjohn as of Q2 2023, while the candidate concludes no spin-off is planned and states Upjohn was already completed in 2020, directly contradicting the reference's conclusion."
+  },
+  {
+   "id": "financebench_id_02987",
+   "type": "metrics-generated",
+   "final": "24.26x",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "ACTIVISIONBLIZZARD_2019_10K",
+     69
+    ],
+    [
+     "ACTIVISIONBLIZZARD_2019_10K",
+     68
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0010300700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7255,
+    "output_tokens": 580,
+    "output_tokens_details": {
+     "thinking_tokens": 272
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "24.26",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_03282",
+   "type": "metrics-generated",
+   "final": "$5,466.3 million",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "NETFLIX_2017_10K",
+     44
+    ],
+    [
+     "NETFLIX_2017_10K",
+     18
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0010094700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7014,
+    "output_tokens": 587,
+    "output_tokens_details": {
+     "thinking_tokens": 314
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "5,466.3",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_03531",
+   "type": "metrics-generated",
+   "final": "$16,525 million",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "NIKE_2019_10K",
+     53
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0009235700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7545,
+    "output_tokens": 309,
+    "output_tokens_details": {
+     "thinking_tokens": 164
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "16,525",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_03838",
+   "type": "metrics-generated",
+   "final": "101.5%",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "BLOCK_2020_10K",
+     85
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00140817,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7336,
+    "output_tokens": 1320,
+    "output_tokens_details": {
+     "thinking_tokens": 1032
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "101.5",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_03849",
+   "type": "metrics-generated",
+   "final": "7.9%",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "MGMRESORTS_2020_10K",
+     66
+    ],
+    [
+     "MGMRESORTS_2020_10K",
+     64
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0015284700000000003,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 9259,
+    "output_tokens": 1176,
+    "output_tokens_details": {
+     "thinking_tokens": 665
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "7.9",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_04080",
+   "type": "metrics-generated",
+   "final": "3.46 times",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "NIKE_2021_10K",
+     58
+    ],
+    [
+     "NIKE_2021_10K",
+     32
+    ],
+    [
+     "NIKE_2021_10K",
+     91
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0013099700000000004,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7824,
+    "output_tokens": 1026,
+    "output_tokens_details": {
+     "thinking_tokens": 584
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "3.46",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_04254",
+   "type": "metrics-generated",
+   "final": "$1,832 million",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMERICANWATERWORKS_2021_10K",
+     85
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0010886700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7926,
+    "output_tokens": 563,
+    "output_tokens_details": {
+     "thinking_tokens": 294
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "1,832",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_04417",
+   "type": "metrics-generated",
+   "final": "$5,409 million",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "BESTBUY_2019_10K",
+     51
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0010040700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7435,
+    "output_tokens": 492,
+    "output_tokens_details": {
+     "thinking_tokens": 345
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "5,409",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_04735",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "ADOBE_2015_10K",
+     50
+    ]
+   ],
+   "cites_gold_page": false,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00123017,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8351,
+    "output_tokens": 761,
+    "output_tokens_details": {
+     "thinking_tokens": 388
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "NOT FOUND"
+  },
+  {
+   "id": "financebench_id_05915",
+   "type": "metrics-generated",
+   "final": "17.98x",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "CVSHEALTH_2018_10K",
+     301
+    ],
+    [
+     "CVSHEALTH_2018_10K",
+     311
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0013210700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 8035,
+    "output_tokens": 1006,
+    "output_tokens_details": {
+     "thinking_tokens": 652
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "17.98",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_06247",
+   "type": "metrics-generated",
+   "final": "NOT FOUND",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "WALMART_2018_10K",
+     58
+    ],
+    [
+     "WALMART_2018_10K",
+     34
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00126327,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 6167,
+    "output_tokens": 1264,
+    "output_tokens_details": {
+     "thinking_tokens": 632
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "no_numbers",
+   "verify_numbers": [],
+   "flag": null,
+   "label": "refused",
+   "how": "NOT FOUND"
+  },
+  {
+   "id": "financebench_id_06272",
+   "type": "metrics-generated",
+   "final": "0.80",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "COCACOLA_2022_10K",
+     65
+    ],
+    [
+     "COCACOLA_2022_10K",
+     62
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0012710700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7815,
+    "output_tokens": 950,
+    "output_tokens_details": {
+     "thinking_tokens": 687
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "0.80",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_06655",
+   "type": "metrics-generated",
+   "final": "93.86 days",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMAZON_2017_10K",
+     39
+    ],
+    [
+     "AMAZON_2017_10K",
+     37
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.00119927,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 6907,
+    "output_tokens": 988,
+    "output_tokens_details": {
+     "thinking_tokens": 577
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "93.86",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_07661",
+   "type": "metrics-generated",
+   "final": "$381.6 million",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "BLOCK_2020_10K",
+     89
+    ],
+    [
+     "BLOCK_2020_10K",
+     73
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0010309700000000002,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7404,
+    "output_tokens": 552,
+    "output_tokens_details": {
+     "thinking_tokens": 326
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "381.6",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_08286",
+   "type": "metrics-generated",
+   "final": "$11,588 million",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "AMAZON_2019_10K",
+     37
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0011762699999999999,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7697,
+    "output_tokens": 784,
+    "output_tokens_details": {
+     "thinking_tokens": 545
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "11,588",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_10285",
+   "type": "metrics-generated",
+   "final": "12,645 USD millions",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "BOEING_2018_10K",
+     51
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0008632700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 6707,
+    "output_tokens": 356,
+    "output_tokens_details": {
+     "thinking_tokens": 181
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "12,645",
+     "quoted"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  },
+  {
+   "id": "financebench_id_10499",
+   "type": "metrics-generated",
+   "final": "6.25",
+   "stop_reason": "end_turn",
+   "cited": [
+    [
+     "KRAFTHEINZ_2019_10K",
+     49
+    ],
+    [
+     "KRAFTHEINZ_2019_10K",
+     51
+    ]
+   ],
+   "cites_gold_page": true,
+   "context_has_gold_page": true,
+   "cost_usd": 0.0011950700000000001,
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1457,
+    "inference_geo": "global",
+    "input_tokens": 7875,
+    "output_tokens": 786,
+    "output_tokens_details": {
+     "thinking_tokens": 395
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+   },
+   "verify": "verified",
+   "verify_numbers": [
+    [
+     "6.25",
+     "computed"
+    ]
+   ],
+   "flag": null,
+   "label": "correct",
+   "how": "number"
+  }
+ ]
+}

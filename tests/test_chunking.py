@@ -83,3 +83,34 @@ def test_by_heading_keeps_title_dates_and_first_rows_together():
 def test_by_heading_carries_section_to_next_page():
     pages = [Page(1, "Item 7. MD&A\n" + "text " * 40, {"Item 7. MD&A"}), Page(2, "more text here")]
     assert by_heading(pages)[-1].section == "Item 7. MD&A"
+
+
+def test_fixed_chunks_record_the_heading_in_effect_where_they_start():
+    from finrag.chunking import fixed
+    title = "Consolidated Statement of Cash Flows"
+    p1 = Page(0, "\n".join(["intro text here"] * 3 + [title] + ["Purchases of PP&E (1,577) (1,373)"] * 40),
+              {title})
+    p2 = Page(1, "\n".join(["Proceeds from sale of PP&E 262 49"] * 10), set())
+    chunks = fixed([p1, p2], size=60, overlap=0)
+    assert chunks[0].section is None          # starts before the heading
+    assert chunks[1].section == title         # starts mid-table, after the heading
+    assert chunks[-1].page == 1 and chunks[-1].section == title  # carried to the next page
+
+
+def test_split_lines_at_reports_the_start_line_of_each_chunk():
+    from finrag.chunking import split_lines_at
+    lines = [f"w{i} x y z" for i in range(10)]  # 4 words per line
+    out = split_lines_at(lines, size=8, overlap=0)
+    assert [start for _, start in out] == [0, 2, 4, 6, 8]
+
+
+def test_chunk_header_names_the_report_and_section():
+    from finrag.chunking import header
+    from finrag.documents import Document
+    nike = Document("NIKE_2019_10K", "Nike", "10k", 2019, "Consumer Discretionary")
+    pfizer = Document("Pfizer_2023Q2_10Q", "Pfizer", "10q", 2023, "Health Care")
+    amcor = Document("AMCOR_2022_8K_dated-2022-07-01", "Amcor", "8k", 2022, "Materials")
+    assert header(nike.label, "Consolidated Balance Sheets") == \
+        "Nike 10-K annual report, fiscal year 2019 | Consolidated Balance Sheets"
+    assert pfizer.label == "Pfizer 10-Q quarterly report, Q2 fiscal 2023"
+    assert amcor.label == "Amcor 8-K current report dated 2022-07-01"

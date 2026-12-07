@@ -40,35 +40,44 @@ def _words(line: str) -> int:
 def split_lines(lines: list[str], size: int = FIXED_WORDS, overlap: int = FIXED_OVERLAP) -> list[str]:
     """Greedy line packing: fill a chunk up to `size` words, then start the next one with the
     last whole lines of the previous chunk, at most `overlap` words. No chunk exceeds `size`."""
+    return [text for text, _ in split_lines_at(lines, size, overlap)]
+
+
+def split_lines_at(lines: list[str], size: int = FIXED_WORDS,
+                   overlap: int = FIXED_OVERLAP) -> list[tuple[str, int]]:
+    """`split_lines`, plus the index in `lines` where each chunk starts (to find its heading)."""
     if overlap >= size:
         raise ValueError("overlap must be smaller than size")
-    pieces: list[str] = []
-    for line in lines:  # a single line longer than a chunk is cut into word windows
+    pieces: list[tuple[int, str]] = []  # (index of the source line, text)
+    for i, line in enumerate(lines):  # a single line longer than a chunk is cut into word windows
         words = line.split()
         if len(words) <= size:
-            pieces.append(line)
+            pieces.append((i, line))
         else:
-            pieces.extend(" ".join(words[i:i + size]) for i in range(0, len(words), size))
+            pieces.extend((i, " ".join(words[j:j + size])) for j in range(0, len(words), size))
 
-    chunks: list[list[str]] = []
-    current: list[str] = []
+    def n(ps: list[tuple[int, str]]) -> int:
+        return sum(_words(t) for _, t in ps)
+
+    chunks: list[list[tuple[int, str]]] = []
+    current: list[tuple[int, str]] = []
     fresh = 0  # lines in `current` that are not overlap from the previous chunk
     for piece in pieces:
-        if current and fresh and sum(map(_words, current)) + _words(piece) > size:
+        if current and fresh and n(current) + _words(piece[1]) > size:
             chunks.append(current)
-            tail: list[str] = []
+            tail: list[tuple[int, str]] = []
             for prev in reversed(current):  # carry whole lines back, at most `overlap` words
-                if sum(map(_words, tail)) + _words(prev) > overlap:
+                if n(tail) + _words(prev[1]) > overlap:
                     break
                 tail.insert(0, prev)
-            if sum(map(_words, tail)) + _words(piece) > size:
+            if n(tail) + _words(piece[1]) > size:
                 tail = []  # the next line is so long that overlap would push the chunk over `size`
             current, fresh = tail, 0
         current.append(piece)
         fresh += 1
     if current and fresh:
         chunks.append(current)
-    return ["\n".join(c) for c in chunks]
+    return [("\n".join(t for _, t in c), c[0][0]) for c in chunks]
 
 
 def by_page(pages: Iterable[Page]) -> list[Chunk]:
@@ -77,11 +86,23 @@ def by_page(pages: Iterable[Page]) -> list[Chunk]:
 
 
 def fixed(pages: Iterable[Page], size: int = FIXED_WORDS, overlap: int = FIXED_OVERLAP) -> list[Chunk]:
-    """About `size` words per chunk, with `overlap` words repeated across each cut."""
+    """About `size` words per chunk, with `overlap` words repeated across each cut.
+
+    The cuts ignore headings, but each chunk still records the bold heading in effect where it
+    starts (carried across pages), e.g. "Consolidated Statement of Cash Flows" for a chunk
+    that begins mid-table. M3 puts it in the chunk's metadata header.
+    """
     out = []
+    section: str | None = None  # carried across pages
     for p in pages:
-        for seq, text in enumerate(split_lines(p.text.splitlines(), size, overlap)):
-            out.append(Chunk(p.index, seq, text, None))
+        lines = p.text.splitlines()
+        in_effect = []  # heading in effect at each line
+        for line in lines:
+            if line in p.headings:
+                section = line
+            in_effect.append(section)
+        for seq, (text, start) in enumerate(split_lines_at(lines, size, overlap)):
+            out.append(Chunk(p.index, seq, text, in_effect[start]))
     return out
 
 
@@ -114,6 +135,16 @@ def by_heading(pages: Iterable[Page], max_words: int = FIXED_WORDS) -> list[Chun
                 out.append(Chunk(p.index, seq, text, g["section"]))
                 seq += 1
     return out
+
+
+def header(doc_label: str, section: str | None) -> str:
+    """Metadata header of a chunk: which report, and which part of it.
+
+    The chunk text of a balance sheet says "Total current assets 23,717" but rarely "Nike",
+    "10-K" or "fiscal 2019". The header adds exactly that, so embeddings, keyword search and
+    the reranker can tell one company's or one year's report from another's.
+    """
+    return f"{doc_label} | {section}" if section else doc_label
 
 
 def chunk(pages: list[Page], strategy: str) -> list[Chunk]:

@@ -1,0 +1,390 @@
+{
+ "about": "Hand labels for checking the LLM judge (scripts/check_judge.py). by=claude: the owner delegated labelling to Claude (2026-12-07). Claude re-read every answer on the blind sheet against the reference, but had already seen the judge verdicts earlier in the session, so these labels are NOT independent of the judge. A blind owner label (by=owner) is still the stronger check.",
+ "labels": [
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00080",
+   "label": "incorrect",
+   "by": "claude",
+   "note": "Model gives the balance-sheet working capital (57,517-45,101=12,416M); the reference says 1.6Bn. Incorrect against the reference, but the reference itself looks doubtful."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00288",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00394",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00438",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00494",
+   "label": "correct",
+   "by": "claude",
+   "note": "787, 777X, 737 all covered; 777X described as a restart: acceptable."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00517",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00669",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00711",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00724",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00790",
+   "label": "incorrect",
+   "by": "claude",
+   "note": "Opposite conclusion (not capital-intensive) to the reference (capital-intensive)."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00822",
+   "label": "correct",
+   "by": "claude",
+   "note": "Right person (Richard A. Johnson); also pulls in PepsiCo votes because the question names no company and the search ran over all reports. Main answer correct."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00956",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_00995",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01028",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01107",
+   "label": "incorrect",
+   "by": "claude",
+   "note": "Borderline. The yes/no conclusion is right, but the answer names opioid litigation only, missing the pricing and PBM litigation the reference lists, and calls 2021/2020 NOT FOUND. Incorrect under the rule 'lists cover the main items'."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01148",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01198",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01346",
+   "label": "correct",
+   "by": "claude",
+   "note": "20.2%->22.9% (+2.7 points) vs reference 20%->23%: same, rounding only."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01482",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01487",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01488",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01858",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01912",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01928",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium",
+   "id": "financebench_id_01935",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read in full; agrees with the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00080",
+   "label": "incorrect",
+   "by": "claude",
+   "note": "Same as v1: balance-sheet working capital 12,416M vs the reference's 1.6Bn (doubtful reference); incorrect against it."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00206",
+   "label": "correct",
+   "by": "claude",
+   "note": "No cost of sales / gross profit line, so gross margin does not apply: same conclusion as the reference."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00288",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00394",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00438",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00476",
+   "label": "correct",
+   "by": "claude",
+   "note": "None: only common shares registered. Matches."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00494",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00517",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00669",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00711",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00720",
+   "label": "correct",
+   "by": "claude",
+   "note": "Gross margin not a reported metric: matches 'performance is not measured through gross margin'."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00724",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00790",
+   "label": "incorrect",
+   "by": "claude",
+   "note": "Opposite conclusion to the reference (not capital-intensive)."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00822",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00956",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_00995",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01028",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01079",
+   "label": "incorrect",
+   "by": "claude",
+   "note": "Gives no named acquisitions (gold page not retrieved); says so honestly, but does not answer the question."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01107",
+   "label": "incorrect",
+   "by": "claude",
+   "note": "Names opioid and securities litigation; misses the pricing and PBM litigation the reference lists."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01148",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01198",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01346",
+   "label": "correct",
+   "by": "claude",
+   "note": "20.2% -> 22.9% (+2.7 points) vs reference 20% -> 23%: rounding only. Same answer was judged correct in v1; the judge flipped here."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01482",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01487",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01488",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01858",
+   "label": "correct",
+   "by": "claude",
+   "note": "Conclusion yes matches; the 2015 dip in *declared* dividends per share is a table quirk, does not change the conclusion."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01912",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01928",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_01935",
+   "label": "correct",
+   "by": "claude",
+   "note": "Read against the reference; agrees."
+  },
+  {
+   "run": "dev_haiku-5-5_auto_k10_medium_v2",
+   "id": "financebench_id_02419",
+   "label": "incorrect",
+   "by": "claude",
+   "note": "Says no new spin-off; Upjohn completed in 2020. Grounded in the 10-Q text, but contradicts the reference ('Yes, spinning off Upjohn'), which looks wrong. Incorrect against the reference."
+  }
+ ]
+}
