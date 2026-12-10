@@ -1,0 +1,25 @@
+{
+ "about": "M5.6 follow-up check. Each pair: a first turn (a dev question, with its M4 answer as the assistant's reply) and a follow-up written for this check that leaves out what the conversation already says. The follow-up's standalone form is the target dev question, whose FinanceBench evidence pages are the gold. Dev questions only; test is untouched. Follow-up texts written by Claude, 2026-12-08, before any rewrite was run.",
+ "pairs": [
+  {"first": "financebench_id_01148", "followup": "What were its major acquisitions in FY2023, FY2022 and FY2021?", "target": "financebench_id_01079", "kind": "same company"},
+  {"first": "financebench_id_04417", "followup": "What about Kraft Heinz's inventory turnover ratio for that year? Use COGS over average inventory.", "target": "financebench_id_10499", "kind": "new company"},
+  {"first": "financebench_id_01928", "followup": "What was the key agenda of its 8-K filed on 1 July 2022?", "target": "financebench_id_01935", "kind": "same company, new period"},
+  {"first": "financebench_id_00995", "followup": "What drove its revenue change that year?", "target": "financebench_id_01198", "kind": "same company"},
+  {"first": "financebench_id_01028", "followup": "Which of its debt securities are registered to trade on a national securities exchange?", "target": "financebench_id_00476", "kind": "same company"},
+  {"first": "financebench_id_00476", "followup": "What drove its gross margin change that year? If gross margin isn't a useful metric for it, say so and explain why.", "target": "financebench_id_00720", "kind": "same company"},
+  {"first": "financebench_id_03838", "followup": "Using the cash flow statement, how much cash did it generate from operating activities in the later year? Answer in USD millions.", "target": "financebench_id_07661", "kind": "same company"},
+  {"first": "financebench_id_00494", "followup": "Do any product or service categories make up more than 20% of its revenue for the year before?", "target": "financebench_id_00517", "kind": "same company, new period"},
+  {"first": "financebench_id_00790", "followup": "Has it reported any materially important ongoing legal battles from 2022, 2021 and 2020?", "target": "financebench_id_01107", "kind": "same company"},
+  {"first": "financebench_id_01107", "followup": "And its fixed asset turnover ratio back in FY2018, as revenue over average PP&E?", "target": "financebench_id_05915", "kind": "same company, new period"},
+  {"first": "financebench_id_00956", "followup": "Roughly how many times did it sell its inventory that year?", "target": "financebench_id_00711", "kind": "same company"},
+  {"first": "financebench_id_00711", "followup": "What drove its gross margin change?", "target": "financebench_id_00669", "kind": "same company"},
+  {"first": "financebench_id_00669", "followup": "Which of its segments will be treated as a discontinued operation from 30 August 2023 onward?", "target": "financebench_id_01488", "kind": "same company, new period"},
+  {"first": "financebench_id_01488", "followup": "Did its net earnings as a percent of sales increase in Q2 2023 compared to Q2 2022?", "target": "financebench_id_01487", "kind": "same company, new period"},
+  {"first": "financebench_id_00206", "followup": "In Q2 2022, which of its business segments had the highest net income?", "target": "financebench_id_00394", "kind": "same company, new period"},
+  {"first": "financebench_id_01912", "followup": "What was its interest coverage ratio that year, with adjusted EBIT as the numerator and interest expense as the denominator?", "target": "financebench_id_01911", "kind": "same company"},
+  {"first": "financebench_id_00724", "followup": "Is it spinning off any large business segments?", "target": "financebench_id_02419", "kind": "same company"},
+  {"first": "financebench_id_02419", "followup": "How much does it still expect to pay to spin off Upjohn, in USD million?", "target": "financebench_id_00283", "kind": "same company"},
+  {"first": "financebench_id_06655", "followup": "Same metric for Walmart in FY2018?", "target": "financebench_id_06247", "kind": "new company, new period"},
+  {"first": "financebench_id_03531", "followup": "And its inventory turnover ratio for FY2021?", "target": "financebench_id_04080", "kind": "same company, new period"}
+ ]
+}

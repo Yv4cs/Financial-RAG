@@ -19,6 +19,7 @@ Rules, kept deliberately simple:
 """
 
 import re
+from functools import lru_cache
 from dataclasses import dataclass
 
 from finrag.documents import Document
@@ -99,8 +100,19 @@ class ReportFilter:
     docs: tuple[str, ...] | None   # None = no filter, search all reports
 
 
+@lru_cache(maxsize=1024)
+def _company_pattern(company: str) -> re.Pattern:
+    return _pattern(company)
+
+
 def report_filter(question: str, documents: list[Document]) -> ReportFilter:
+    """Reports of the companies named in the question, of its latest year if there is one.
+    Companies are recognised by the aliases above (FinanceBench) and, for uploaded reports of
+    other companies, by the company name the user typed at upload."""
     companies = companies_in(question)
+    q = _norm(question)
+    companies |= {d.company for d in documents
+                  if d.company not in ALIASES and _company_pattern(d.company).search(q)}
     year = latest_year(question)
     if not companies:
         return ReportFilter(frozenset(), year, None)

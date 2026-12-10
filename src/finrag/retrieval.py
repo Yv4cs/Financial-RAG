@@ -16,6 +16,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
 import psycopg
+from psycopg.rows import tuple_row
 
 
 @dataclass(frozen=True)
@@ -27,8 +28,20 @@ class Hit:
     score: float       # higher is better; scales differ between searches
 
 
+# Every search is limited to the current workspace (app.workspace_id). For the web app,
+# row-level security already does this; the explicit filter is a second wall, and it is the
+# only one for the operator scripts, which connect as a superuser that bypasses RLS.
+WORKSPACE = " AND c.workspace_id = current_workspace()"
+
+
+def _tuples(conn: psycopg.Connection) -> psycopg.Cursor:
+    """A cursor that returns plain tuples: the queries here read columns by position, and the
+    web app's pool hands out connections that return dicts."""
+    return conn.cursor(row_factory=tuple_row)
+
+
 def _doc_clause(docs: Sequence[str] | None) -> str:
-    return " AND c.doc_name = ANY(%(docs)s)" if docs else ""
+    return WORKSPACE + (" AND c.doc_name = ANY(%(docs)s)" if docs else "")
 
 
 def vector_search(conn: psycopg.Connection, query_vec: str, index: str, strategy: str,
@@ -41,7 +54,7 @@ def vector_search(conn: psycopg.Connection, query_vec: str, index: str, strategy
         " WHERE e.model = %(index)s AND c.strategy = %(strategy)s" + _doc_clause(docs)
         + " ORDER BY e.embedding <=> %(q)s::vector LIMIT %(k)s"
     )
-    rows = conn.execute(sql, {"q": query_vec, "index": index, "strategy": strategy,
+    rows = _tuples(conn).execute(sql, {"q": query_vec, "index": index, "strategy": strategy,
                               "docs": list(docs) if docs else None, "k": k}).fetchall()
     return [Hit(*r) for r in rows]
 
@@ -62,7 +75,7 @@ def fts_search(conn: psycopg.Connection, question: str, strategy: str, k: int,
         " FROM chunks c, q WHERE c.tsv @@ q.tsq AND c.strategy = %(strategy)s" + _doc_clause(docs)
         + " ORDER BY 5 DESC, c.id LIMIT %(k)s"
     )
-    rows = conn.execute(sql, {"question": question, "strategy": strategy,
+    rows = _tuples(conn).execute(sql, {"question": question, "strategy": strategy,
                               "docs": list(docs) if docs else None, "k": k}).fetchall()
     return [Hit(*r) for r in rows]
 
@@ -80,8 +93,9 @@ class Bm25Index:
         import numpy as np
         import Stemmer
 
-        rows = conn.execute("SELECT id, doc_name, page, n_words, header, text FROM chunks"
-                            " WHERE strategy = %s ORDER BY id", (strategy,)).fetchall()
+        rows = _tuples(conn).execute("SELECT id, doc_name, page, n_words, header, text FROM chunks"
+                            " WHERE strategy = %s AND workspace_id = current_workspace() ORDER BY id",
+                            (strategy,)).fetchall()
         self._np, self._bm25s = np, bm25s
         self.ids = [r[0] for r in rows]
         self.meta = [(r[1], r[2], r[3]) for r in rows]

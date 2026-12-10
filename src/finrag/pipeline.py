@@ -9,6 +9,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 import psycopg
+from psycopg.rows import tuple_row
 
 from finrag.embed import MODELS, Embedder, index_key, to_pgvector
 from finrag.retrieval import Bm25Index, Hit, Reranker, fts_search, rrf, vector_search
@@ -50,6 +51,10 @@ PIPELINES = {p.name: p for p in [
     Pipeline("qwen3-heading-meta", strategy="heading", embedder="qwen3-0.6b", meta=True),
 ]}
 
+# The pipeline the product uses (chosen on dev in M3, tested once in M4): uploads are chunked
+# and embedded for it (finrag.ingestion), and the chat searches with it.
+PRODUCT = PIPELINES["vec-meta-qwen3"]
+
 
 class Retriever:
     """Runs pipelines; loads each model or index once and reuses it across pipelines."""
@@ -82,7 +87,8 @@ class Retriever:
         return self._reranker
 
     def texts(self, ids: Sequence[int], meta: bool) -> dict[int, str]:
-        rows = self.conn.execute("SELECT id, header, text FROM chunks WHERE id = ANY(%s)", (list(ids),))
+        rows = self.conn.cursor(row_factory=tuple_row).execute(
+            "SELECT id, header, text FROM chunks WHERE id = ANY(%s)", (list(ids),))
         return {i: f"{h}\n{t}" if meta else t for i, h, t in rows}
 
     def search(self, p: Pipeline, question: str, docs: Sequence[str] | None, k: int = 50) -> list[Hit]:

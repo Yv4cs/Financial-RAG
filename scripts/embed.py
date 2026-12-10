@@ -39,7 +39,7 @@ def main() -> None:
     with connect(autocommit=True) as conn:  # so each block below really commits
         init_schema(conn)
         todo = [r[0] for r in conn.execute(
-            "SELECT c.id FROM chunks c WHERE c.strategy = ANY(%s) AND NOT EXISTS"
+            "SELECT c.id FROM chunks c WHERE c.strategy = ANY(%s) AND c.workspace_id = current_workspace() AND NOT EXISTS"
             " (SELECT 1 FROM embeddings e WHERE e.model = %s AND e.chunk_id = c.id) ORDER BY c.id",
             (args.strategies, key),
         )]

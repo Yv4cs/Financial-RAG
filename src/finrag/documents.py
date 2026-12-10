@@ -35,16 +35,27 @@ class Document:
         """
         quarter = re.search(r"(\d{4})Q([1-4])", self.doc_name)
         dated = re.search(r"dated[-_](\d{4}-\d{2}-\d{2})", self.doc_name)
-        kind = self.doc_type.lower()
-        if kind == "10k":
-            return f"{self.company} 10-K annual report, fiscal year {self.fiscal_year}"
-        if kind == "10q":
-            q = f"Q{quarter.group(2)} " if quarter else ""
-            return f"{self.company} 10-Q quarterly report, {q}fiscal {self.fiscal_year}"
-        if kind == "8k":
-            return f"{self.company} 8-K current report" + (f" dated {dated.group(1)}" if dated else "")
-        q = f"Q{quarter.group(2)} " if quarter else ""
-        return f"{self.company} earnings release, {q}fiscal {self.fiscal_year}"
+        return report_label(self.company, self.doc_type, self.fiscal_year,
+                            int(quarter.group(2)) if quarter else None, dated.group(1) if dated else None)
+
+
+DOC_TYPES = ("10k", "10q", "8k", "earnings", "other")
+
+
+def report_label(company: str, doc_type: str, fiscal_year: int, quarter: int | None = None,
+                 dated: str | None = None) -> str:
+    """The report part of every chunk header, for FinanceBench files and uploads alike."""
+    kind = doc_type.lower()
+    q = f"Q{quarter} " if quarter else ""
+    if kind == "10k":
+        return f"{company} 10-K annual report, fiscal year {fiscal_year}"
+    if kind == "10q":
+        return f"{company} 10-Q quarterly report, {q}fiscal {fiscal_year}"
+    if kind == "8k":
+        return f"{company} 8-K current report" + (f" dated {dated}" if dated else f", fiscal {fiscal_year}")
+    if kind == "earnings":
+        return f"{company} earnings release, {q}fiscal {fiscal_year}"
+    return f"{company} report, {q}fiscal {fiscal_year}"
 
 
 def _jsonl(path: Path) -> list[dict]:

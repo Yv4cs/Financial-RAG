@@ -46,3 +46,12 @@ def test_filter_keeps_all_company_reports_when_the_year_has_no_report():
 
 def test_no_company_means_no_filter():
     assert report_filter("Was there any drop in cash between FY 2023 and Q2 of FY2024?", DOCS).docs is None
+
+
+def test_uploaded_company_names_are_recognised():
+    from finrag.documents import Document
+    docs = [Document("u_1", "Northwind Traders", "10k", 2024, ""), Document("u_2", "Northwind Traders", "10k", 2023, ""),
+            Document("u_3", "Contoso", "10q", 2024, "")]
+    f = report_filter("What was Northwind Traders' revenue in FY2023?", docs)
+    assert f.docs == ("u_2",)
+    assert report_filter("How did revenue change?", docs).docs is None

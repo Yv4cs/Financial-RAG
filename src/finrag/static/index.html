@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>finrag: ask your financial reports</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<!-- Sign in -->
+<main id="login-view" class="login" hidden>
+  <form id="login-form" class="login-card" autocomplete="on">
+    <h1 class="brand">fin<span>rag</span></h1>
+    <p class="tagline">Answers from your financial reports, with the page they came from.</p>
+    <label>Email <input id="login-email" type="email" name="username" autocomplete="username" required></label>
+    <label>Password <input id="login-password" type="password" name="password" autocomplete="current-password" required></label>
+    <button type="submit" class="primary">Sign in</button>
+    <p id="login-error" class="error" role="alert" hidden></p>
+  </form>
+</main>
+
+<!-- The app -->
+<div id="app-view" class="app" hidden>
+  <header class="topbar">
+    <span class="brand small">fin<span>rag</span></span>
+    <span id="ws-name" class="ws"></span>
+    <span id="ws-badge" class="badge" hidden>demo · read-only</span>
+    <span class="spacer"></span>
+    <span id="usage" class="muted" title="Claude spend of this workspace today (UTC)"></span>
+    <span id="who" class="muted"></span>
+    <button id="logout" class="link">Sign out</button>
+  </header>
+
+  <aside class="sidebar">
+    <button id="new-chat" class="primary wide">+ New chat</button>
+    <h2>Chats</h2>
+    <ul id="conversations" class="list"></ul>
+
+    <h2>Documents <span id="doc-count" class="muted"></span></h2>
+    <input id="doc-filter" type="search" placeholder="Filter documents" aria-label="Filter documents">
+    <ul id="documents" class="list docs"></ul>
+
+    <details id="upload-box" hidden>
+      <summary>Upload a report</summary>
+      <form id="upload-form">
+        <label>PDF <input name="file" type="file" accept="application/pdf" required></label>
+        <label>Company <input name="company" required placeholder="e.g. Northwind Traders"></label>
+        <div class="row">
+          <label>Form
+            <select name="doc_type">
+              <option value="10k">10-K</option><option value="10q">10-Q</option><option value="8k">8-K</option>
+              <option value="earnings">Earnings</option><option value="other">Other</option>
+            </select>
+          </label>
+          <label>Fiscal year <input name="fiscal_year" type="number" min="1990" max="2100" required></label>
+          <label>Quarter <input name="quarter" type="number" min="1" max="4" placeholder="–"></label>
+        </div>
+        <p class="hint">Company, form and year go into every passage: they are how the search tells reports apart.</p>
+        <button type="submit" class="primary">Upload</button>
+        <p id="upload-msg" class="muted" role="status"></p>
+      </form>
+    </details>
+  </aside>
+
+  <section class="chat">
+    <div id="messages" class="messages" aria-live="polite">
+      <div id="empty" class="empty">
+        <h2>Ask a question about the reports</h2>
+        <p>For example: <button class="example">What is the year end FY2019 total amount of inventories for Best Buy?</button></p>
+        <p class="muted">Every answer cites the pages it used; click a citation to open the PDF at that page.
+          If the reports do not contain the answer, it says <b>NOT FOUND</b> instead of guessing.</p>
+      </div>
+    </div>
+    <form id="ask-form" class="composer">
+      <div class="scope">
+        <label for="scope">Search in</label>
+        <select id="scope"><option value="">All documents (automatic)</option></select>
+        <span id="scope-locked" class="muted" hidden></span>
+      </div>
+      <div class="ask-row">
+        <textarea id="question" rows="2" maxlength="2000" placeholder="Ask about revenue, margins, segments, risks…" required></textarea>
+        <button id="ask" type="submit" class="primary">Ask</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+</body>
+</html>

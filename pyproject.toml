@@ -6,11 +6,17 @@ requires-python = ">=3.11"
 dependencies = [
     "anthropic>=2.17.0",
     "bm25s>=0.3.17",
+    "fastapi>=0.165.2",
+    "psycopg-pool>=3.3.3",
     "psycopg[binary]>=3.3.9",
+    "pwdlib[argon2]>=0.4.2",
+    "pyjwt>=2.15.1",
     "pymupdf>=2.2",
     "pystemmer>=3.1.0",
+    "python-multipart>=0.0.34",
     "sentence-transformers>=6.3.0",
     "torch>=2.11.0",
+    "uvicorn[standard]>=0.56.0",
 ]
 
 [build-system]
@@ -22,6 +28,7 @@ packages = ["src/finrag"]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pytest>=9.2.0",
 ]
 
