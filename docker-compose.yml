@@ -1,11 +1,20 @@
-# Postgres with pgvector: vectors, full-text search, users and tenants in one database.
-#   docker compose up -d db
+# Development: only the database      docker compose up -d db
+# Whole app (M8), one command:          docker compose up -d --build     -> http://localhost:8000
+#
+# Values come from the environment or from .env next to this file (never committed):
+#   ANTHROPIC_API_KEY        answers (Claude Haiku 5.5)
+#   FINRAG_JWT_SECRET        32+ random characters; without it every restart signs everyone out
+#   POSTGRES_PASSWORD        owner password, FINRAG_APP_DB_PASSWORD  app role password
+# The local-only defaults below are for this machine; set real values on any server.
+
+x-owner-url: &owner-url postgresql://finrag:${POSTGRES_PASSWORD:-finrag-local-only}@db:5432/finrag
+
 services:
   db:
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: finrag
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finrag-local-only}   # local development only
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finrag-local-only}
       POSTGRES_DB: finrag
     ports: ["127.0.0.1:5433:5432"]   # 5433: avoids clashing with a Postgres already on this machine
     volumes: [pgdata:/var/lib/postgresql/data]
@@ -14,5 +23,36 @@ services:
       interval: 10s
     restart: unless-stopped
 
+  # One-shot: schema + the finrag_app role, then exits. It holds the owner password so the app
+  # does not. Operator commands use it too, e.g.
+  #   docker compose run --rm setup python scripts/create_workspace.py --name "Acme" --admin-email a@acme.example
+  setup:
+    image: finrag:latest
+    build: .
+    command: ["python", "scripts/init_db.py"]
+    environment:
+      FINRAG_DB_URL: *owner-url
+      FINRAG_APP_DB_PASSWORD: ${FINRAG_APP_DB_PASSWORD:-finrag-app-local-only}
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+
+  app:
+    image: finrag:latest
+    environment:
+      FINRAG_APP_DB_URL: postgresql://finrag_app:${FINRAG_APP_DB_PASSWORD:-finrag-app-local-only}@db:5432/finrag
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      FINRAG_JWT_SECRET: ${FINRAG_JWT_SECRET:-}
+      FINRAG_TRUSTED_PROXY: ${FINRAG_TRUSTED_PROXY:-0}   # 1 behind a reverse proxy (Caddy, nginx, a PaaS)
+      # float32: ~3 GB of memory for the container, ~0.3 s to embed a question.
+      # bfloat16: fits a 2 GB machine, ~5x slower (see finrag/embed.py).
+      FINRAG_CPU_DTYPE: ${FINRAG_CPU_DTYPE:-float32}
+    ports: ["127.0.0.1:8000:8000"]   # put a reverse proxy with HTTPS in front on a server
+    volumes: [appdata:/data]         # embedding model cache + uploaded PDFs
+    depends_on:
+      setup: {condition: service_completed_successfully}
+    restart: unless-stopped
+
 volumes:
   pgdata:
+  appdata:

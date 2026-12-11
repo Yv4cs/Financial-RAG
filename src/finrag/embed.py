@@ -7,6 +7,7 @@ visible, because a FinanceBench page chunk is often longer than bge-small's 512 
 Models are loaded lazily, so importing this module does not need torch.
 """
 
+import os
 from dataclasses import dataclass
 
 
@@ -51,14 +52,21 @@ def index_key(model: str, meta: bool) -> str:
 class Embedder:
     """One loaded model. Vectors are L2-normalised, so cosine distance = 1 - dot product."""
 
-    def __init__(self, model: EmbeddingModel, device: str | None = None):
+    def __init__(self, model: EmbeddingModel, device: str | None = None, cpu_dtype: str | None = None):
         import torch
         from sentence_transformers import SentenceTransformer
 
         self.model = model
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        # Load in float32 first: Qwen3's config says bfloat16, which most CPUs run slowly.
-        self.st = SentenceTransformer(model.hf_id, device=self.device, model_kwargs={"dtype": torch.float32})
+        # On the CPU, float32 by default: Qwen3's config says bfloat16, which most CPUs run slowly
+        # (M8, this desktop, 4 threads: 280 ms vs 1,363 ms per question). FINRAG_CPU_DTYPE=bfloat16
+        # halves the memory (Qwen3: 2.4 GB -> 1.2 GB) for a small server; the question vectors
+        # barely change (cosine >= 0.998 against float32 on 20 dev questions).
+        # On the GPU: load in float32, then cast to model.dtype below.
+        load = os.getenv("FINRAG_CPU_DTYPE", "float32") if cpu_dtype is None else cpu_dtype
+        if self.device != "cpu":
+            load = "float32"
+        self.st = SentenceTransformer(model.hf_id, device=self.device, model_kwargs={"dtype": getattr(torch, load)})
         self.st.max_seq_length = model.max_tokens
         if self.device == "cuda":
             # half precision: about 2x faster on the GPU; rankings do not change in practice

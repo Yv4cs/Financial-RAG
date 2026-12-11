@@ -300,3 +300,27 @@ Not done here: clicking through the page in a real browser (no browser automatio
 The model said in its reply that it had ignored text addressed to it in 26 of the 27 indirect-attack runs (not in one phishing-link run, where it simply answered).
 
 **Limits.** 11 hand-written attacks against one model and prompt: evidence, not proof. Adaptive attacks (many variants, obfuscation) were not tried. A change of model or prompt re-runs this eval (~$0.004 per run). Even a successful injection stays inside the workspace that uploaded the document (row-level security), and the UI shows answers as plain text, so injected markup or links cannot run or be clicked.
+
+## 2026-12-11: Deploy-ready in Docker (M8), $0
+
+**Can Qwen3 fit a 512 MB free host?** No, by arithmetic: 596M parameters, 155M of them the vocabulary table (151,669 tokens × 1,024). At int8 (1 byte each) the weights alone are ~600 MB, before Python, the web app and an upload being embedded. int4 (~300 MB) would sit at the limit with a quality loss. Not built; the plan changed to "deploy-ready" (ROADMAP M8).
+
+**float32 vs bfloat16 on the CPU** (this desktop, 4 threads, 20 dev questions, query instruction included):
+
+| Load as | Memory added on load | Embed one question (median) |
+|---|---|---|
+| float32 (default) | 2,384 MB | 280 ms |
+| bfloat16 (`FINRAG_CPU_DTYPE=bfloat16`) | 1,221 MB | 1,363 ms |
+
+Question vectors from the two agree to cosine ≥ 0.998. In the container, `docker stats` showed ~200 MB for the app with the bfloat16 model loaded: the weights are stored in bfloat16, so they are mapped from the file instead of being converted into new memory, and mapped file pages count as cache. float32 was killed for lack of memory (OOM) in Docker Desktop's 1.9 GB VM on this machine.
+
+**Retrieval in the container** (CPU PyTorch 2.15, bfloat16 questions; the passage vectors are the same ones made on the GPU in M3), product pipeline vec-meta-qwen3, dev, single / auto / shared:
+
+| | R@10 | MRR | R@2k words | R@50 |
+|---|---|---|---|---|
+| M3 (GPU) | 0.85 / 0.85 / 0.79 | 0.62 / 0.58 / 0.55 | 0.84 / 0.84 / 0.79 | 0.98 / 0.94 / 0.93 |
+| M8 container | 0.86 / 0.85 / 0.79 | 0.61 / 0.57 / 0.55 | 0.83 / 0.82 / 0.77 | 0.98 / 0.94 / 0.93 |
+
+Rankings: `eval/results/m8_container-cpu-bf16_vec-meta-qwen3_dev.json`. The product setting (auto) keeps R@10 0.85.
+
+**Smoke test through the container** ($0): `docker compose up -d` → `setup` created the schema and role and exited → new workspace via `docker compose run --rm setup python scripts/create_workspace.py` → sign-in → a 2-page synthetic PDF uploaded, ready in ~3 s → question "What were Kestrel Robotics inventories at the end of FY2025?": the report filter picked the document and page 2 (the one with the figure) came first. The answer step then failed with AuthenticationError: the key in `.env` returns 401, so no Claude call was made.
