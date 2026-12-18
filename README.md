@@ -14,9 +14,9 @@ Upload annual and quarterly reports (10-K, 10-Q, earnings releases). Ask in plai
 
 <sub>FinanceBench: 150 public questions about 84 real reports from 32 US companies, with the evidence page for each answer. Every design choice was made on a separate dev set of 50 questions; the test set was run once, at the end. For scale: in the FinanceBench paper (2023), GPT-4-Turbo with a shared vector store answered 19% correctly. Details in [How accuracy is measured](#how-accuracy-is-measured).</sub>
 
-**No public demo, on purpose:** it runs with one command (`docker compose up`) on any machine with Docker; see [Why no live demo](#why-no-live-demo). Part of an AI back-office portfolio; the first project, with a live demo, is [DocExtraction](https://github.com/Yv4cs/DocExtraction).
+**No public demo, on purpose:** it runs with one command (`docker compose up`) on any machine with Docker; see [Why no live demo](#why-no-live-demo). A related project with a live demo: [DocExtraction](https://github.com/Yv4cs/DocExtraction).
 
-<!-- Video walk-through: add the link here (M8). -->
+<!-- Video walk-through: add the link here. -->
 
 ---
 
@@ -107,7 +107,7 @@ flowchart LR
     TEST --> M2
 ```
 
-- **Two scores, measured separately.** *Search:* is the page the answer is on among the 10 passages given to the model (recall@10)? This needs no AI call, so every search idea was tried for $0. *Answers:* correct / incorrect / refused (NOT FOUND). Numbers count as correct within 1% (or when they round to the reference as written); text answers are judged by Claude Haiku, whose verdicts were checked against 55 hand labels (54 agree).
+- **Two scores, measured separately.** *Search:* is the page the answer is on among the 10 passages given to the model (recall@10)? This needs no AI call, so every search idea was tried for $0. *Answers:* correct / incorrect / refused (NOT FOUND). Numbers count as correct within 1% (or when they round to the reference as written); text answers are judged by Claude Haiku, whose verdicts were checked against 55 labels from a second model (54 agree); a blind human check is still to do.
 - **Dev vs test.** All choices (embedding model, chunking, filter, prompt) were made on 50 dev questions. The 100 test questions were run once, with nothing changed afterwards. One scorer bug found on test was fixed and every run rescored; no label was changed.
 - **The number that matters most for finance:** when the answer is not in the documents, does it say so or does it guess? Tested by searching another company's report on purpose for all 50 dev questions, so the answer is never in the passages: **50 / 50 NOT FOUND, no invented figure.**
 
@@ -304,7 +304,7 @@ uv run python scripts/analyze_retrieval.py vec-fixed vec-meta-qwen3          # w
 uv run python scripts/answer_eval.py                                         # answers: cost estimate only (dry run)
 uv run python scripts/answer_eval.py --yes                                   # answer dev with Haiku 5.5 (~$0.07; key in .env)
 uv run python scripts/score_answers.py dev_haiku-5-5_auto_k10_medium_v2 --yes  # correct / incorrect / refused (+ judge, ~$0.004)
-uv run python scripts/check_judge.py                                         # judge vs hand labels
+uv run python scripts/check_judge.py                                         # judge vs saved labels
 uv run python scripts/check_verifier.py dev_haiku-5-5_auto_k10_medium        # number check vs planted wrong numbers ($0)
 uv run python scripts/followup_eval.py                                       # follow-up rewriting, 20 pairs (~$0.002)
 uv run python scripts/injection_eval.py --runs 3                             # prompt-injection check through the app (~$0.013)
@@ -364,8 +364,6 @@ tests/             99 tests: tenancy (RLS), API auth and isolation, chat, securi
 eval/              fixed dev/test split, follow-up pairs, injection cases, saved results
 examples/          calling /ask from Python and JavaScript
 EXPERIMENTS.md     every experiment: change, data, result, decision
-ROADMAP.md         milestones, decisions, self-check questions
-LEARNING.md        notes on the concepts behind each milestone
 Dockerfile, docker-compose.yml   the app on CPU, database, one-shot setup
 ```
 

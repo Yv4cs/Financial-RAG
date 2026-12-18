@@ -2,6 +2,8 @@
 
 Every experiment records: date, what changed, which data, result, decision.
 
+Stages referred to below: **M0** data and split · **M1** ingestion · **M2** retrieval baseline · **M3** better retrieval · **M4** answers with citations (dev, then the single test run) · **M5** the app (auth, uploads, chat, follow-ups, UI) · **M6** security · **M7** public `/ask` API · **M8** Docker packaging.
+
 ## 2026-12-04: Data (M0), $0
 
 - FinanceBench open sample: 150 questions over 84 PDFs, 32 companies (64 10-K, 8 10-Q, 6 8-K, 6 earnings releases). 115 questions have one evidence page, 31 have two, 4 have three.
@@ -157,7 +159,7 @@ Cost: **$0.0013 per question** (auto: ~8,900 input tokens, of which ~1,200 are t
 - **Prompt caching works but barely matters here.** The fixed system prompt (1,208 tokens with the API's own framing) is above Haiku 5.5's 512-token minimum: cached once, read 49 times (59k tokens at 10% price). Saves ~$0.005 per 50 questions; the per-question chunks dominate the bill.
 - Cost estimate fixed: the first estimate assumed ~3.5 characters per token and was 45% low; measured 1.8-2.1 (numbers split into many tokens), now 2.0.
 
-**Is the judge right?** 25 answers went to the judge in auto (22 correct, 3 incorrect). Claude read every one against the reference and agreed with all 25 verdicts (`eval/judge_labels.json`, `scripts/check_judge.py`). **This is not yet an independent check**: those labels were written after seeing the judge's verdicts, by a model. One judge explanation also invented a detail (00394: a "-174" figure that is not in the reference) while its verdict was right. Required before trusting the judge on test: the owner labels the blind sheet (`scripts/judge_sheet.py <run>` → `data/answers/<run>/judge_labeling_sheet.md`, no verdicts shown).
+**Is the judge right?** 25 answers went to the judge in auto (22 correct, 3 incorrect). A second model (Claude) re-read every one against the reference and agreed with all 25 verdicts (`eval/judge_labels.json`, `scripts/check_judge.py`). **This is not yet an independent check**: those labels were written after seeing the judge's verdicts, by a model. One judge explanation also invented a detail (00394: a "-174" figure that is not in the reference) while its verdict was right. Still to do before fully trusting the judge: a blind human label of the sheet (`scripts/judge_sheet.py <run>` → `data/answers/<run>/judge_labeling_sheet.md`, no verdicts shown).
 
 **Bug found while reading answers:** a partial answer ending "...2021 and 2020 disclosures are NOT FOUND" was counted as a refusal; a refusal is now a final answer that *starts* with NOT FOUND (test added). Changed 1 auto label (refused → judged incorrect) and 1 oracle label.
 
@@ -167,7 +169,7 @@ Cost: **$0.0013 per question** (auto: ~8,900 input tokens, of which ~1,200 are t
 - Building it on the saved answers found how the model writes calculations: chains ("(253 + 282) / 2 = 535 / 2 = 267.5"), a result on the next line ("= 7,616 ÷ 9,542"), bold results, and 4-decimal percentages that are slightly off (1,486,843 / 11,763,096 = 12.6409%; actually 12.6399%). Each was a false "bad arithmetic" alarm in the first version; tests cover them now.
 - In the app (M5+), `flag_message()` goes next to each answer: a flagged answer is shown with a warning, not hidden.
 
-**Judge check, labelled by Claude (owner delegated, 2026-12-07).** The owner asked Claude to do the labelling. 55 judged answers (v1 auto + v2 auto) labelled from the blind sheet, but by a reader who had already seen the v1 verdicts, so this is weaker than a blind human check. **Judge agrees on 54/55.** The miss: CORNING tax rate "20.2% to 22.9%, +2.7 points" vs reference "20% to 23%" was judged correct in v1 and incorrect in v2 for the same answer: the judge is unstable on rounding cases. Expect ~1-2% judge noise on test.
+**Judge check against a second model (2026-12-07).** 55 judged answers (v1 auto + v2 auto) were labelled by Claude from the blind sheet, but Claude had already seen the v1 verdicts, so this is weaker than a blind human check (still to do). **Judge agrees on 54/55.** The miss: CORNING tax rate "20.2% to 22.9%, +2.7 points" vs reference "20% to 23%" was judged correct in v1 and incorrect in v2 for the same answer: the judge is unstable on rounding cases. Expect ~1-2% judge noise on test.
 
 ## 2026-12-07: Prompt v2 against over-refusal (M4, dev), $0.117
 
@@ -195,7 +197,7 @@ Spent this round $0.117 (answers $0.111, judge $0.005). M4 dev total: **$0.273**
 - Final test run (100 questions, once, prompt v2): Sonnet 5.5 ≈ $2.7 or Opus 5.5 ≈ $5.4 at this context size, or Haiku 5.5 ≈ $0.14. Needs a credit top-up for Sonnet/Opus.
 ## 2026-12-07: Final test run (100 test questions, once), $0.142
 
-Run once, with every choice fixed on dev: Qwen3-Embedding-0.6B + metadata header, fixed chunks, report filter, top 10 chunks, Claude Haiku 5.5 at effort medium, prompt v2. The owner chose Haiku 5.5 (credit left ~$0.9; Sonnet would need a top-up). Nothing below was changed after seeing these numbers, except one scorer bug (marked).
+Run once, with every choice fixed on dev: Qwen3-Embedding-0.6B + metadata header, fixed chunks, report filter, top 10 chunks, Claude Haiku 5.5 at effort medium, prompt v2. Haiku 5.5 was chosen on cost (about $0.9 of API credit left; Sonnet would have needed a top-up). Nothing below was changed after seeing these numbers, except one scorer bug (marked).
 
 **Retrieval on test** (`eval_retrieval.py --split test --final`, $0):
 
@@ -228,7 +230,7 @@ Test is harder than dev for retrieval (both pipelines drop ~0.05-0.12), but the 
 
 **Comparison with the FinanceBench paper** (2023, its own models and setup, so only a rough guide): GPT-4-Turbo with a shared vector store answered 19% correctly; with the single relevant document in a long context, 79%. This system: 74% with an automatic report filter, at $0.0013 per question.
 
-**API spend for P2 so far: $0.414** (M4 dev $0.273, test $0.142).
+**API spend so far: $0.414** (M4 dev $0.273, test $0.142).
 
 ## 2026-12-08: Uploads through the app (M5.4), $0
 
@@ -275,7 +277,7 @@ The UI's request sequence was run against `uvicorn finrag.api:app` (demo workspa
 
 **Time to first word.** 15.8 s for the first question after start-up, 4.2 s for the second: the first included loading Qwen3 (~12 s). The app now loads the model in a background thread at start-up. The remaining ~4 s is Haiku reading 10 passages and thinking before it writes; the UI shows "Searching the reports…" then "Reading 10 passages…" meanwhile.
 
-Not done here: clicking through the page in a real browser (no browser automation was available in this session); the owner checks it by hand.
+Not covered by these tests: clicking through the page in a real browser (there is no browser automation in this project yet).
 
 ## 2026-12-08: Prompt injection (M6), $0.017
 
@@ -303,7 +305,7 @@ The model said in its reply that it had ignored text addressed to it in 26 of th
 
 ## 2026-12-11: Deploy-ready in Docker (M8), $0
 
-**Can Qwen3 fit a 512 MB free host?** No, by arithmetic: 596M parameters, 155M of them the vocabulary table (151,669 tokens × 1,024). At int8 (1 byte each) the weights alone are ~600 MB, before Python, the web app and an upload being embedded. int4 (~300 MB) would sit at the limit with a quality loss. Not built; the plan changed to "deploy-ready" (ROADMAP M8).
+**Can Qwen3 fit a 512 MB free host?** No, by arithmetic: 596M parameters, 155M of them the vocabulary table (151,669 tokens × 1,024). At int8 (1 byte each) the weights alone are ~600 MB, before Python, the web app and an upload being embedded. int4 (~300 MB) would sit at the limit with a quality loss. Not built; the plan changed to "deploy-ready" (M8).
 
 **float32 vs bfloat16 on the CPU** (this desktop, 4 threads, 20 dev questions, query instruction included):
 

@@ -1,5 +1,5 @@
 {
- "about": "Hand labels for checking the LLM judge (scripts/check_judge.py). by=claude: the owner delegated labelling to Claude (2026-12-07). Claude re-read every answer on the blind sheet against the reference, but had already seen the judge verdicts earlier in the session, so these labels are NOT independent of the judge. A blind owner label (by=owner) is still the stronger check.",
+ "about": "Labels for checking the LLM judge (scripts/check_judge.py). by=claude: labelled by Claude from the blind sheet (2026-12-07), after it had already seen the judge verdicts, so these labels are NOT independent of the judge. A blind human label (by=owner) is the stronger check.",
  "labels": [
   {
    "run": "dev_haiku-5-5_auto_k10_medium",

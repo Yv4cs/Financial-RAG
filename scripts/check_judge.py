@@ -1,12 +1,12 @@
-"""Is the LLM judge right? Compare its verdicts with hand labels. $0 (reads saved results).
+"""Is the LLM judge right? Compare its verdicts with saved labels. $0 (reads saved results).
 
     uv run python scripts/check_judge.py
 
-Hand labels live in eval/judge_labels.json, one entry per (run, question):
+Labels live in eval/judge_labels.json, one entry per (run, question):
   {"run": "...", "id": "financebench_id_...", "label": "correct" | "incorrect",
    "by": "owner" | "claude-provisional", "note": "why"}
-"claude-provisional" labels were written by Claude while building M4 and still need the
-owner's review: a judge checked only against another model is not checked by a human.
+"claude-provisional" labels were written by Claude while building M4 and still need a
+human review: a judge checked only against another model is not checked by a human.
 Only judged rows count (numbers are scored by rule, NOT FOUND needs no judge).
 """
 
